@@ -79,7 +79,7 @@ class RovingTabIndex {
     }
 
     const target = event.relatedTarget;
-    (!(target instanceof Element) || !this.#focusables.has(target)) && this.#update();
+    (target instanceof Element && this.#focusables.has(target)) || this.#update();
   };
 
   #onKeyDown = (event: Event): void => {
@@ -202,7 +202,7 @@ class RovingTabIndex {
 
         if (index >= 0) {
           focusables.splice(index, 1);
-          !focusables.length && this.#focusablesByFirstChar.delete(key);
+          focusables.length || this.#focusablesByFirstChar.delete(key);
         }
       }
     }
