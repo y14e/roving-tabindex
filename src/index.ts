@@ -175,7 +175,7 @@ class RovingTabIndex {
           this.#focusablesByFirstChar.get(key.toUpperCase()) ?? [],
         );
         target = candidates.filter((c) => focusablesByFirstChar.has(c));
-        const afterIndex = target.findIndex((f) => candidates.indexOf(f) > activeIndex);
+        const afterIndex = target.findIndex((t) => candidates.indexOf(t) > activeIndex);
         newIndex = afterIndex >= 0 ? afterIndex : 0;
       }
     }
