@@ -1,6 +1,6 @@
 {
   "name": "@y14e/roving-tabindex",
-  "version": "3.5.10",
+  "version": "3.5.11",
   "description": "Lightweight roving tabindex utility with fully focus management",
   "keywords": [
     "a11y",
@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "@y14e/attribute-utils": "^2.0.21",
-    "power-focusable": "^4.5.13"
+    "power-focusable": "^4.5.14"
   },
   "devDependencies": {
     "bun-types": "latest",

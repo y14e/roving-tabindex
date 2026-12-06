@@ -113,7 +113,7 @@ class RovingTabIndex {
       }
     }
 
-    const candidates = this.#getFocusables().filter((f) => this.#focusables.has(f));
+    const candidates = this.#getFocusables().filter((v) => this.#focusables.has(v));
     const active = getActiveElement();
 
     if (!(active instanceof Element)) {
@@ -174,8 +174,8 @@ class RovingTabIndex {
         const focusablesByFirstChar = new Set(
           this.#focusablesByFirstChar.get(key.toUpperCase()) ?? [],
         );
-        target = candidates.filter((c) => focusablesByFirstChar.has(c));
-        const afterIndex = target.findIndex((t) => candidates.indexOf(t) > activeIndex);
+        target = candidates.filter((v) => focusablesByFirstChar.has(v));
+        const afterIndex = target.findIndex((v) => candidates.indexOf(v) > activeIndex);
         newIndex = afterIndex >= 0 ? afterIndex : 0;
       }
     }
@@ -239,8 +239,8 @@ class RovingTabIndex {
         value
           ? value
               .split(/\s+/)
-              .filter((k) => /^\S$/i.test(k))
-              .map((k) => k.toUpperCase())
+              .filter((v) => /^\S$/i.test(v))
+              .map((v) => v.toUpperCase())
           : [],
       );
 
