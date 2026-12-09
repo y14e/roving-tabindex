@@ -272,7 +272,7 @@ class RovingTabIndex {
     }
   }
 
-  #createSelectorFilter(): (element: Element) => boolean {
+  #createSelectorFilter(): (_: Element) => boolean {
     const { selector } = this.#settings;
     return (element) =>
       !selector || [...this.#container.querySelectorAll(selector)].includes(element);
