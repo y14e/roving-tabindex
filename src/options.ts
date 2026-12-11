@@ -14,7 +14,7 @@ export function resolveOptions(options: Partial<Options>): Options {
 
   if (typeof direction === 'string') {
     const lower = direction.toLowerCase();
-    const found = DIRECTIONS.find((d) => d === lower);
+    const found = DIRECTIONS.find((v) => v === lower);
 
     if (found) {
       direction = found;
