@@ -1,7 +1,7 @@
 import { addAttributeToken, restoreAttributes, saveAttributes } from '@y14e/attribute-utils';
 import { focusElement, getActiveElement, getFocusables } from 'power-focusable';
 import { DIRECTIONS } from './constants';
-import { getNextCell, getSameRowCells } from './grid';
+import { getCellInColumn, getCellsInRow } from './grid';
 import { resolveOptions } from './options';
 import type { Direction, RovingTabIndexOptions as Options } from './types';
 
@@ -135,7 +135,7 @@ class RovingTabIndex {
         const rawIndex = key === 'End' ? -1 : 0;
 
         if (isGrid && !ctrlKey) {
-          const cell = this.#getSameRowCells().at(rawIndex);
+          const cell = this.#getCellsInRow().at(rawIndex);
           newIndex = cell ? candidates.indexOf(cell) : activeIndex;
           break;
         }
@@ -147,14 +147,15 @@ class RovingTabIndex {
       case 'ArrowUp':
       case 'ArrowRight':
       case 'ArrowDown': {
-        if (['ArrowUp', 'ArrowDown'].includes(key) && isGrid) {
-          const cell = this.#getNextCell(key, wrap);
+        // Not using includes() to type narrowing
+        if ((key === 'ArrowUp' || key === 'ArrowDown') && isGrid) {
+          const cell = this.#getCellInColumn(key, wrap);
           newIndex = cell ? candidates.indexOf(cell) : activeIndex;
           break;
         }
 
         if (isGrid) {
-          target = this.#getSameRowCells();
+          target = this.#getCellsInRow();
         }
 
         const isPrevious = ['ArrowLeft', 'ArrowUp'].includes(key);
@@ -298,13 +299,13 @@ class RovingTabIndex {
     });
   }
 
-  #getNextCell(key: string, isWrap: boolean): Element | null {
-    return getNextCell(this.#getFocusables(), key, isWrap);
+  #getCellInColumn(key: 'ArrowUp' | 'ArrowDown', isWrap: boolean): Element | null {
+    return getCellInColumn(this.#getFocusables(), key, isWrap);
   }
 
-  #getSameRowCells(): Element[] {
+  #getCellsInRow(): Element[] {
     const active = getActiveElement();
-    return active instanceof Element ? getSameRowCells(this.#getFocusables(), active) : [];
+    return active instanceof Element ? getCellsInRow(this.#getFocusables(), active) : [];
   }
 }
 
