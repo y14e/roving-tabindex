@@ -29,7 +29,7 @@ export function getCellInColumn(
     const [dx, dy] = [Math.abs(cx - ax), Math.abs(cy - ay)];
 
     if ((key === 'ArrowUp' && cy < ay && dx < dy) || (key === 'ArrowDown' && cy > ay && dx < dy)) {
-      const distance = dx ** 2 + dy ** 2;
+      const distance = Math.hypot(dx, dy);
 
       if (distance < min) {
         min = distance;
