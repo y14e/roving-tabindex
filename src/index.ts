@@ -98,14 +98,19 @@ class RovingTabIndex {
     const isBoth = direction === 'both';
     const is2D = isGrid || isBoth;
     const isHorizontal = direction === 'horizontal';
+    const isLtr = getComputedStyle(this.#container).direction === 'ltr';
     const { typeahead, wrap } = this.#settings;
 
     if (
       ![
         'End',
         'Home',
-        ...(is2D ? ['ArrowLeft', 'ArrowUp'] : [`Arrow${isHorizontal ? 'Left' : 'Up'}`]),
-        ...(is2D ? ['ArrowRight', 'ArrowDown'] : [`Arrow${isHorizontal ? 'Right' : 'Down'}`]),
+        ...(is2D
+          ? ['ArrowLeft', 'ArrowUp']
+          : [`Arrow${isHorizontal ? (isLtr ? 'Left' : 'Right') : 'Up'}`]),
+        ...(is2D
+          ? ['ArrowRight', 'ArrowDown']
+          : [`Arrow${isHorizontal ? (isLtr ? 'Right' : 'Left') : 'Down'}`]),
       ].includes(key)
     ) {
       if (!typeahead || !/^\S$/i.test(key) || !this.#focusablesByFirstChar.has(key.toUpperCase())) {
@@ -158,7 +163,7 @@ class RovingTabIndex {
           target = this.#getCellsInRow();
         }
 
-        const isPrevious = ['ArrowLeft', 'ArrowUp'].includes(key);
+        const isPrevious = [isLtr ? 'ArrowLeft' : 'ArrowRight', 'ArrowUp'].includes(key);
         const rawIndex = (isGrid ? target.indexOf(active) : activeIndex) + (isPrevious ? -1 : 1);
         const { length } = target;
         newIndex = isPrevious
