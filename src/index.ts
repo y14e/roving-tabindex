@@ -87,14 +87,9 @@ class RovingTabIndex {
       return;
     }
 
-    const { isComposing, key, altKey, ctrlKey, metaKey, shiftKey } = event;
-
-    if (isComposing) {
-      return;
-    }
-
     const direction = this.#getDirection();
     const isGrid = direction === 'grid';
+    const { key, altKey, ctrlKey, metaKey, shiftKey } = event;
 
     if ((!(isGrid && ['End', 'Home'].includes(key)) && ctrlKey) || altKey || metaKey) {
       return;
