@@ -87,11 +87,16 @@ class RovingTabIndex {
       return;
     }
 
+    const { isComposing, key, altKey, ctrlKey, metaKey, shiftKey } = event;
+
+    if (isComposing) {
+      return;
+    }
+
     const direction = this.#getDirection();
     const isGrid = direction === 'grid';
-    const { key, altKey, ctrlKey, metaKey, shiftKey } = event;
 
-    if ((!(isGrid && ['End', 'Home'].includes(key)) && ctrlKey) || altKey || metaKey || shiftKey) {
+    if ((!(isGrid && ['End', 'Home'].includes(key)) && ctrlKey) || altKey || metaKey) {
       return;
     }
 
@@ -113,9 +118,11 @@ class RovingTabIndex {
           : [`Arrow${isHorizontal ? (isLtr ? 'Right' : 'Left') : 'Down'}`]),
       ].includes(key)
     ) {
-      if (!typeahead || !/^\S$/i.test(key) || !this.#focusablesByFirstChar.has(key.toUpperCase())) {
+      if (!typeahead || !/^\S$/u.test(key) || !this.#focusablesByFirstChar.has(key.toUpperCase())) {
         return;
       }
+    } else if (shiftKey) {
+      return;
     }
 
     const candidates = this.#getFocusables().filter((v) => this.#focusables.has(v));
@@ -239,13 +246,13 @@ class RovingTabIndex {
       }
 
       // Typeahead
-      const char = focusable.textContent?.trim()?.at(0)?.toUpperCase();
+      const char = focusable.textContent?.match(/^\s*(\S)/u)?.[1]?.toUpperCase();
       const value = focusable.ariaKeyShortcuts?.trim();
       const keys = new Set(
         value
           ? value
               .split(/\s+/)
-              .filter((v) => /^\S$/i.test(v))
+              .filter((v) => /^\S$/u.test(v))
               .map((v) => v.toUpperCase())
           : [],
       );
