@@ -274,9 +274,9 @@ class RovingTabIndex {
         return;
       }
 
-      [...this.#focusables].forEach((focusable, i) => {
-        focusable.setAttribute('tabindex', !i && !noStart ? '0' : '-1');
-      });
+      [...this.#focusables].forEach((focusable, i) =>
+        focusable.setAttribute('tabindex', !i && !noStart ? '0' : '-1'),
+      );
     }
   }
 
